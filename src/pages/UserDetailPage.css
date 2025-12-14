@@ -1,0 +1,99 @@
+/* Container ที่ครอบการ์ดทั้งหมด */
+.user-detail-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background-color: #f7f9fb; /* พื้นหลังสีฟ้าอ่อน ๆ */
+}
+
+/* สไตล์หลักของการ์ด */
+.user-card-detail {
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1); 
+    padding: 35px;
+    max-width: 550px; /* ขยายความกว้างกว่าเดิมเล็กน้อย */
+    width: 100%;
+    text-align: left;
+    border-left: 5px solid #3498db; /* แถบสีด้านซ้ายเพื่อความสวยงาม */
+    transition: transform 0.3s ease;
+}
+
+.user-card-detail:hover {
+    transform: translateY(-3px); 
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* ส่วนหัว */
+.card-header-detail h2 {
+    color: #2c3e50; 
+    margin: 0 0 5px 0;
+    font-size: 1.8rem;
+}
+
+.username {
+    font-size: 1rem;
+    color: #95a5a6;
+    font-weight: normal;
+}
+
+.user-id {
+    font-size: 0.9rem;
+    color: #3498db;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* เส้นแบ่ง */
+.divider {
+    border: 0;
+    height: 1px;
+    background-color: #ecf0f1;
+    margin: 20px 0;
+}
+
+/* ส่วนย่อย */
+.card-section h3 {
+    color: #3498db; /* ใช้สีเน้น */
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 5px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.card-section p {
+    margin: 8px 0;
+    line-height: 1.5;
+    color: #555;
+}
+
+.card-section strong {
+    color: #34495e; 
+}
+
+a {
+    color: #3498db;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+.catch-phrase {
+    font-style: italic;
+    color: #7f8c8d;
+}
+
+.bs-info {
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
+
+.geo-data {
+    font-size: 0.85rem;
+    color: #a0a0a0;
+    margin-left: 10px;
+}

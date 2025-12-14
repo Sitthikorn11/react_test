@@ -1,0 +1,193 @@
+:root { 
+    /* ธีมสีใหม่ */
+    --primary: #f07e5c;        /* สี Coral/Rust อ่อนๆ สำหรับ Accent */
+    --primary-dark: #cc5d3f;   /* สี Coral เข้มขึ้นสำหรับ Hover */
+    --bg-main: #24292e;        /* พื้นหลังหลัก (เกือบดำ) */
+    --bg-card: #2f363d;        /* พื้นหลัง Card (เทาเข้ม) */
+    --text-main: #f0f6f9;      /* ข้อความหลัก (ขาวอ่อน) */
+    --text-muted: #959da5;     /* ข้อความรอง (เทาอ่อน) */
+    --border-color: #444c56;   /* สีเส้นขอบ/ตัวแบ่ง */
+    
+    /* เงา (ปรับให้เข้ากับ Dark Mode) */
+    --shadow-dark: 0 4px 15px rgba(0, 0, 0, 0.4), 0 2px 5px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+body { 
+    background: var(--bg-main); 
+    color: var(--text-main); 
+    font-family: 'Inter', 'Segoe UI', sans-serif; 
+    margin: 0; 
+}
+
+/* Navbar & Layout */
+.navbar { 
+    background: var(--bg-card); 
+    padding: 18px 0; 
+    box-shadow: var(--shadow-dark); 
+    border-bottom: 1px solid var(--border-color);
+}
+.nav-container { max-width: 1000px; margin: 0 auto; padding: 0 25px; display: flex; justify-content: space-between; align-items: center; }
+.nav-logo { 
+    font-size: 1.6rem; font-weight: 700; 
+    color: var(--primary); /* โลโก้สี Coral */
+    text-decoration: none; letter-spacing: -0.5px; 
+}
+.page-container { max-width: 1000px; margin: 3rem auto; padding: 0 25px; }
+
+/* =========================================
+   หน้ารายชื่อ (Horizontal Card)
+   ========================================= */
+.user-grid { display: flex; flex-direction: column; gap: 20px; }
+
+.user-card-horizontal {
+    background: var(--bg-card); 
+    border-radius: 12px; 
+    border: 1px solid var(--border-color);
+    position: relative; overflow: hidden; cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2); 
+}
+.user-card-horizontal:hover { 
+    transform: translateY(-5px); 
+    box-shadow: var(--shadow-hover); 
+    border-color: var(--primary); /* ขอบสี Coral เมื่อ Hover */
+}
+
+.accent-bar { width: 6px; height: 100%; position: absolute; left: 0; 
+    background: linear-gradient(to bottom, var(--primary), var(--primary-dark)); 
+}
+
+.card-content-row { padding: 20px 30px 20px 35px; gap: 30px; display: flex; align-items: center; justify-content: space-between; }
+.row-left { flex: 2; display: flex; align-items: center; gap: 20px; }
+.avatar-small { 
+    width: 50px; height: 50px; 
+    background: var(--primary); 
+    color: var(--bg-main); /* ตัวอักษรสีพื้นหลัง */
+    border-radius: 10px; 
+    display: flex; align-items: center; justify-content: center; 
+    font-weight: 600; font-size: 1.3rem; 
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.username-small { color: var(--text-muted); font-size: 0.9rem; font-weight: 500; }
+.row-left h3 { margin: 0; color: var(--text-main); font-size: 1.1rem; }
+
+.row-middle { flex: 3; display: grid; grid-template-columns: 1fr 1fr; font-size: 0.95rem; color: var(--text-muted); } 
+.row-right { flex: 1; text-align: right; }
+.view-btn { 
+    color: var(--primary); 
+    font-size: 0.95rem; 
+    font-weight: 600; 
+    opacity: 0.8; 
+    transition: all 0.3s ease-out; 
+}
+.user-card-horizontal:hover .view-btn { 
+    opacity: 1; 
+    transform: translateX(8px); 
+}
+
+/* =========================================
+   หน้า Detail (กล่องเดียว Single Box)
+   ========================================= */
+.btn-back { 
+    background: var(--bg-card); 
+    border: 1px solid var(--border-color); 
+    padding: 10px 20px; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 8px; 
+    margin-bottom: 25px; 
+    color: var(--text-muted); 
+    transition: all 0.3s; 
+    font-size: 0.95rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.btn-back:hover { 
+    background: #3a4149; 
+    color: var(--primary); 
+    border-color: var(--primary);
+}
+
+/* กล่องหลัก */
+.single-card-container {
+    background: var(--bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+    border: 1px solid var(--border-color);
+    max-width: 650px; 
+    margin: 0 auto; 
+}
+
+/* Header สีพื้นหลัง */
+.card-header-bg {
+    height: 140px; 
+    /* ใช้ Gradient ที่นุ่มนวลเข้ากับ Coral */
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* รูปโปรไฟล์ใหญ่วงกลม */
+.big-avatar {
+    width: 120px; height: 120px; 
+    background: var(--bg-card); /* พื้นหลังเป็นสี Card */
+    color: var(--primary);
+    border-radius: 50%;
+    border: 6px solid var(--bg-card); /* ขอบเป็นสี Card */
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; font-weight: 800;
+    transform: translateY(50%); 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.5); 
+}
+
+.card-body-content {
+    padding: 80px 50px 50px; 
+    text-align: center;
+}
+
+.detail-name { margin: 0; color: var(--text-main); font-size: 2rem; font-weight: 700; letter-spacing: -0.5px; }
+.detail-username { color: var(--text-muted); margin: 5px 0 15px; font-size: 1.1rem; }
+.status-tag { 
+    /* แท็กสถานะสีเขียว (ปรับให้เข้ากับ Dark Mode) */
+    background: #1f4f34; 
+    color: #49e48e; 
+    padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; 
+}
+
+.divider { height: 1px; background: var(--border-color); margin: 30px 0; }
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px; 
+    text-align: left;
+}
+
+.detail-column h3 {
+    font-size: 1rem; color: var(--primary); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; font-weight: 600;
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+}
+.detail-column p { margin: 5px 0; color: var(--text-main); font-size: 1rem; } 
+
+/* Loading */
+.loading-screen { height: 50vh; display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--text-muted); }
+.spinner { width: 30px; height: 30px; border: 3px solid var(--border-color); border-top: 3px solid var(--primary); border-radius: 50%; animation: spin 1s infinite cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+
+/* Responsive มือถือ */
+@media (max-width: 768px) {
+    .nav-container, .page-container { padding: 0 15px; }
+    .card-content-row { flex-direction: column; align-items: flex-start; padding: 15px 20px 15px 25px; gap: 10px; }
+    .row-middle { grid-template-columns: 1fr; width: 100%; margin: 10px 0; }
+    .row-right { width: 100%; text-align: left; }
+    
+    .single-card-container { border-radius: 10px; }
+    .card-body-content { padding: 60px 20px 30px; }
+    .detail-grid { grid-template-columns: 1fr; }
+    .big-avatar { width: 100px; height: 100px; border: 4px solid var(--bg-card); font-size: 2.5rem; }
+}
